@@ -1,0 +1,306 @@
+/* --- RESET DASAR --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b1a1a;
+    overflow: hidden; /* Mencegah scrollbar */
+}
+
+/* --- WRAPPER DASHBOARD --- */
+.dashboard-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* --- SIDEBAR (Perbaikan Jarak & Warna) --- */
+.sidebar {
+    width: 320px;
+    height: 100%;
+    background: linear-gradient(to bottom, #1a033d, #000000);
+    padding: 60px 30px; /* Jarak atas lebih longgar */
+    border-right: 2px solid #5d3fd3;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-logo {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 80px; /* Jarak logo ke menu lebih jauh */
+    line-height: 1.2;
+}
+
+.side-logo span {
+    color: #a04ef6; /* Warna ungu muda untuk kata HOME */
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* MEMBERI JARAK ANTAR MENU (Perbaikan Utama Gambar 1) */
+}
+
+.menu a {
+    color: #a04ef6; /* Warna ungu gelap default */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Jarak ikon ke teks */
+    transition: 0.3s;
+}
+
+/* Perbaikan Menu Aktif & Hover (Warna Cyan & Efek Glow) */
+.menu a.active, .menu a:hover {
+    color: #00f2ff; /* Warna Cyan */
+    text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff; /* Efek Glow Beranda */
+}
+
+/* Mengubah warna Ikon di menu aktif menjadi Cyan */
+.menu a.active i, .menu a:hover i {
+    color: #00f2ff;
+}
+
+.menu a.logout {
+    margin-top: auto; /* Logout nempel bawah */
+    color: #ff4e4e;
+}
+
+/* --- MAIN CONTENT (Area Kanan) --- */
+.main-content {
+    flex: 1;
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px; /* Grid background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px;
+}
+
+.character-img {
+    height: 95%; /* Tetap atau sesuaikan tinggi */
+    position: absolute;
+    bottom: 0;
+    right: 1%; /* Angka diperkecil dari 10% ke 5% agar geser ke kanan */
+    z-index: 1; 
+    opacity: 0.9;
+    transition: 0.5s ease; /* Tambahan agar pergerakan halus jika ada perubahan */
+}
+
+/* --- KOTAK PERINGATAN (Disempurnakan sesuai Figma) --- */
+.system-alert {
+    width: 350px;
+    background: rgba(6, 18, 26, 0.8);
+    backdrop-filter: blur(5px);
+    border: 2px solid #5d3fd3;
+    border-radius: 8px;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(93, 63, 211, 0.5);
+    overflow: hidden;
+    position: relative; 
+    margin-top: 150px;  /* Menambah jarak ke bawah (sesuaikan angka ini) */
+    margin-right: 500px; /* Mendorong kotak ke kiri (karena container-nya center) */
+    /* ---------------------------------- */
+}
+.alert-header {
+    background: linear-gradient(to right, #1a033d, #000000);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #5d3fd3;
+}
+
+.dots {
+    color: #00f2ff; /* Warna titik cyan */
+    margin-right: 15px;
+    letter-spacing: 2px;
+}
+
+.alert-title {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.alert-body {
+    padding: 30px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.alert-body h3 {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.alert-body p {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* --- ANIMASI AUDIO WAVE (Cyan) --- */
+.audio-wave {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 30px;
+}
+
+.audio-wave span {
+    display: block;
+    width: 4px;
+    background-color: #00f2ff; /* Warna Cyan */
+    border-radius: 2px;
+    animation: wave 1s infinite linear;
+}
+
+/* Variasi tinggi untuk efek gelombang */
+.audio-wave span:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+.audio-wave span:nth-child(2) { height: 25px; animation-delay: 0.3s; }
+.audio-wave span:nth-child(3) { height: 15px; animation-delay: 0.6s; }
+.audio-wave span:nth-child(4) { height: 20px; animation-delay: 0.2s; }
+.audio-wave span:nth-child(5) { height: 12px; animation-delay: 0.4s; }
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.4); }
+}
+
+
+
+/* Pastikan Card muncul di Dashboard */
+.main-content .auth-card {
+    width: 480px;
+    background: rgba(13, 17, 23, 0.95); /* Gelap Solid agar kontras */
+    border: 2px solid #00f2ff;
+    border-radius: 8px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+
+
+/* Container untuk Login (Memastikan semua di tengah) */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(to bottom, #5d3fd3, #24c6dc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+/* --- KONTROL INPUT (PENTING AGAR TIDAK MELUBER) --- */
+.card-body input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #D9D9D9;
+    border: none;
+    border-radius: 4px;
+    display: block;
+    /* Tambahkan ini agar padding dihitung di dalam lebar 100% */
+    box-sizing: border-box; 
+    font-size: 1rem;
+    color: #333;
+}
+
+/* --- PERBAIKAN AUTH CARD (LOGIN) --- */
+.auth-card {
+    background: rgba(13, 17, 23, 0.95); /* Sedikit lebih gelap agar teks cyan menonjol */
+    border: 2px solid #00f2ff;
+    width: 400px; /* Ukuran ideal card login */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+    z-index: 10;
+}
+
+/* Memperbaiki Header Card agar teks "LOGIN" rapi */
+.auth-card .alert-header {
+    background: linear-gradient(to right, #1a033d, #000000);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #00f2ff; /* Gunakan cyan agar senada dengan border luar */
+}
+
+/* Area Form (Padding diperbaiki) */
+.card-body {
+    padding: 25px 30px; /* Memberi ruang napas di dalam card */
+}
+
+.card-body label {
+    display: block;
+    color: #00f2ff !important;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- PERBAIKAN BUTTON --- */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #007A8C;
+    border: 1px solid #00f2ff;
+    color: white !important;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #00f2ff;
+    color: #000 !important;
+    box-shadow: 0 0 15px #00f2ff;
+}
+
+/* Link di bawah button */
+.card-footer {
+    padding: 0 30px 25px 30px;
+    text-align: center;
+}
+
+.card-footer a {
+    color: #5d3fd3;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.card-footer a:hover {
+    color: #00f2ff;
+    text-decoration: underline;
+}
